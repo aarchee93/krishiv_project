@@ -1,0 +1,782 @@
+/* Enhanced Custom Styles for Ultrasonic Radar System Landing Page */
+
+/* Theme Variables */
+:root {
+    /* Dark Mode Colors (default) */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --emerald-primary: #10b981;
+    --emerald-secondary: #059669;
+    --blue-primary: #3b82f6;
+    --blue-secondary: #2563eb;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Light Mode Colors */
+.light-mode {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --bg-tertiary: #cbd5e1;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --emerald-primary: #059669;
+    --emerald-secondary: #047857;
+    --blue-primary: #2563eb;
+    --blue-secondary: #1d4ed8;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Apply theme colors */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode background adjustments */
+.light-mode .fixed.inset-0 {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0, #f1f5f9) !important;
+}
+
+.light-mode .particles-container .particle {
+    background: linear-gradient(45deg, var(--emerald-primary), var(--blue-primary));
+    opacity: 0.6;
+}
+
+.light-mode .radar-sweep {
+    border-top-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Navigation theme adjustments */
+.light-mode nav {
+    background-color: rgba(248, 250, 252, 0.8) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.light-mode .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+.light-mode .nav-link:hover {
+    color: var(--emerald-primary) !important;
+}
+
+.light-mode .nav-link.text-emerald-400 {
+    color: var(--emerald-primary) !important;
+}
+
+.light-mode .nav-link.text-blue-400 {
+    color: var(--blue-primary) !important;
+}
+
+/* Light mode jewel buttons */
+.light-mode .emerald-jewel {
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.2), 
+        rgba(5, 150, 105, 0.1)
+    );
+    box-shadow: 
+        0 8px 32px rgba(16, 185, 129, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.light-mode .emerald-jewel:hover {
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.3), 
+        rgba(5, 150, 105, 0.2)
+    );
+    box-shadow: 
+        0 16px 48px rgba(16, 185, 129, 0.3),
+        0 0 30px rgba(16, 185, 129, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.light-mode .sapphire-jewel {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.2), 
+        rgba(37, 99, 235, 0.1)
+    );
+    box-shadow: 
+        0 8px 32px rgba(59, 130, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.light-mode .sapphire-jewel:hover {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.3), 
+        rgba(37, 99, 235, 0.2)
+    );
+    box-shadow: 
+        0 16px 48px rgba(59, 130, 246, 0.3),
+        0 0 30px rgba(59, 130, 246, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Light mode text colors */
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4 {
+    color: var(--text-primary);
+}
+
+.light-mode p,
+.light-mode .text-slate-300 {
+    color: var(--text-secondary) !important;
+}
+
+.light-mode .text-emerald-400 {
+    color: var(--emerald-primary) !important;
+}
+
+.light-mode .text-blue-400 {
+    color: var(--blue-primary) !important;
+}
+
+.light-mode .text-blue-300 {
+    color: var(--blue-secondary) !important;
+}
+
+/* Light mode sensor adjustments */
+.light-mode .sensor-body {
+    box-shadow: 
+        0 0 30px rgba(16, 185, 129, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2),
+        0 0 60px rgba(16, 185, 129, 0.3);
+}
+
+.light-mode .sensor-waves::before,
+.light-mode .sensor-waves::after {
+    border-color: rgba(16, 185, 129, 0.6);
+}
+
+.light-mode .sensor-glow {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+}
+
+/* Light mode content cards */
+.light-mode .content-card,
+.light-mode .bg-slate-800\/30 {
+    background: linear-gradient(135deg, 
+        rgba(248, 250, 252, 0.9), 
+        rgba(226, 232, 240, 0.6)
+    ) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 4px 16px var(--shadow-color) !important;
+}
+
+.light-mode .bg-slate-800\/50 {
+    background: rgba(226, 232, 240, 0.8) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Light mode project info badges */
+.light-mode .bg-blue-500\/20 {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Light mode step numbers */
+.light-mode .bg-emerald-500 {
+    background: var(--emerald-primary) !important;
+}
+
+.light-mode .bg-blue-500 {
+    background: var(--blue-primary) !important;
+}
+
+/* Light mode mobile menu */
+.light-mode #mobileMenu {
+    background-color: rgba(248, 250, 252, 0.95) !important;
+    border-top: 1px solid var(--border-color) !important;
+}
+
+/* Light mode formula box */
+.light-mode .font-mono.bg-slate-800\/50 {
+    background: rgba(203, 213, 225, 0.5) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Custom Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes pulse-slower {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes pulse-slowest {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes title-glow {
+    0%, 100% { 
+        filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.3));
+    }
+    50% { 
+        filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.5));
+    }
+}
+
+@keyframes radar-sweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes particle-float {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.3;
+    }
+    25% { 
+        transform: translateY(-20px) translateX(10px);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translateY(-10px) translateX(-5px);
+        opacity: 0.4;
+    }
+    75% { 
+        transform: translateY(-30px) translateX(15px);
+        opacity: 0.7;
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Animation Classes */
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-pulse-slower {
+    animation: pulse-slower 6s ease-in-out infinite;
+}
+
+.animate-pulse-slowest {
+    animation: pulse-slowest 8s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-title-glow {
+    animation: title-glow 3s ease-in-out infinite;
+}
+
+/* Floating Particles */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: linear-gradient(45deg, #10b981, #3b82f6);
+    border-radius: 50%;
+    animation: particle-float 15s ease-in-out infinite;
+}
+
+.particle-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.particle-2 {
+    top: 60%;
+    left: 80%;
+    animation-delay: 2s;
+    animation-duration: 18s;
+}
+
+.particle-3 {
+    top: 40%;
+    left: 20%;
+    animation-delay: 4s;
+    animation-duration: 14s;
+}
+
+.particle-4 {
+    top: 80%;
+    left: 60%;
+    animation-delay: 6s;
+    animation-duration: 16s;
+}
+
+.particle-5 {
+    top: 30%;
+    left: 90%;
+    animation-delay: 8s;
+    animation-duration: 20s;
+}
+
+.particle-6 {
+    top: 70%;
+    left: 30%;
+    animation-delay: 10s;
+    animation-duration: 22s;
+}
+
+/* Radar Sweep Effect */
+.radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    margin: -100px 0 0 -100px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: rgba(16, 185, 129, 0.3);
+    animation: radar-sweep 8s linear infinite;
+    pointer-events: none;
+}
+
+/* Ripple Effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.3), rgba(59, 130, 246, 0.1));
+    animation: ripple 0.6s ease-out;
+    pointer-events: none;
+}
+
+/* Enhanced 3D Ultrasonic Sensor Animation */
+.ultrasonic-sensor {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.sensor-body {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 
+        0 0 30px rgba(16, 185, 129, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1),
+        0 0 60px rgba(16, 185, 129, 0.2);
+    animation: sensorPulse 2s ease-in-out infinite;
+}
+
+.sensor-body::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #34d399, #10b981);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(52, 211, 153, 0.8);
+    animation: sensorPulse 1s ease-in-out infinite alternate;
+}
+
+.sensor-waves {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+}
+
+.sensor-waves::before,
+.sensor-waves::after {
+    content: '';
+    position: absolute;
+    border: 2px solid rgba(16, 185, 129, 0.4);
+    border-radius: 50%;
+    animation: waveExpand 2s ease-out infinite;
+}
+
+.sensor-waves::before {
+    width: 100px;
+    height: 100px;
+    top: 10px;
+    left: 10px;
+}
+
+.sensor-waves::after {
+    width: 120px;
+    height: 120px;
+    top: 0;
+    left: 0;
+    animation-delay: 0.5s;
+}
+
+.sensor-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.15), transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes sensorPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+@keyframes waveExpand {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+}
+
+/* Enhanced Jewel Buttons */
+.jewel-button {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.jewel-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 1rem;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+}
+
+.emerald-jewel {
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.15), 
+        rgba(5, 150, 105, 0.08)
+    );
+    box-shadow: 
+        0 8px 32px rgba(16, 185, 129, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.emerald-jewel:hover {
+    background: linear-gradient(135deg, 
+        rgba(16, 185, 129, 0.25), 
+        rgba(5, 150, 105, 0.15)
+    );
+    box-shadow: 
+        0 16px 48px rgba(16, 185, 129, 0.25),
+        0 0 30px rgba(16, 185, 129, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.sapphire-jewel {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.15), 
+        rgba(37, 99, 235, 0.08)
+    );
+    box-shadow: 
+        0 8px 32px rgba(59, 130, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sapphire-jewel:hover {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.25), 
+        rgba(37, 99, 235, 0.15)
+    );
+    box-shadow: 
+        0 16px 48px rgba(59, 130, 246, 0.25),
+        0 0 30px rgba(59, 130, 246, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.jewel-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.jewel-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+}
+
+.emerald-jewel:hover .jewel-icon {
+    color: #10b981;
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.8));
+    transform: scale(1.1);
+}
+
+.sapphire-jewel:hover .jewel-icon {
+    color: #3b82f6;
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.8));
+    transform: scale(1.1);
+}
+
+.jewel-button h3 {
+    color: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.jewel-button:hover h3 {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 640px) {
+    .ultrasonic-sensor {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .sensor-body {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .sensor-waves {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .sensor-waves::before {
+        width: 80px;
+        height: 80px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .sensor-waves::after {
+        width: 100px;
+        height: 100px;
+        top: 0;
+        left: 0;
+    }
+    
+    .sensor-glow {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .jewel-button {
+        padding: 1rem;
+    }
+    
+    .particle {
+        width: 2px;
+        height: 2px;
+    }
+    
+    .radar-sweep {
+        width: 150px;
+        height: 150px;
+        margin: -75px 0 0 -75px;
+    }
+}
+
+@media (max-width: 768px) {
+    .jewel-button {
+        padding: 1.25rem;
+    }
+    
+    .particles-container {
+        display: none; /* Hide particles on mobile for performance */
+    }
+}
+
+@media (max-width: 1024px) {
+    .radar-sweep {
+        width: 180px;
+        height: 180px;
+        margin: -90px 0 0 -90px;
+    }
+}
+
+/* Smooth scrolling and performance optimizations */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enhanced Navigation Styles */
+.nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.text-emerald-400::after,
+.nav-link.text-blue-400::after {
+    width: 100%;
+}
+
+/* Section Spacing */
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Content Cards */
+.content-card {
+    background: linear-gradient(135deg, 
+        rgba(15, 23, 42, 0.8), 
+        rgba(30, 41, 59, 0.4)
+    );
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Shimmer effect for jewel buttons */
+.jewel-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.jewel-button:hover::after {
+    left: 100%;
+}
+
+/* Loading animation for initial page load */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+body {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .particles-container {
+        display: none;
+    }
+    
+    .radar-sweep {
+        display: none;
+    }
+}

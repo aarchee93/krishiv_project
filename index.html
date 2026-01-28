@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultrasonic Radar System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-900 text-white overflow-x-hidden">
+    <!-- Enhanced Background with Animations -->
+    <div class="fixed inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+        <!-- Animated Background Gradients -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(16,185,129,0.1),transparent_50%)] animate-pulse-slow"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(59,130,246,0.1),transparent_50%)] animate-pulse-slower"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_40%_80%,rgba(16,185,129,0.05),transparent_50%)] animate-pulse-slowest"></div>
+        
+        <!-- Floating Particles -->
+        <div class="particles-container">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+            <div class="particle particle-6"></div>
+        </div>
+        
+        <!-- Radar Sweep Effect -->
+        <div class="radar-sweep"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+        <!-- Fallback to a simple tone generator -->
+    </audio>
+    
+    <!-- Music Control and Theme Toggle -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- Theme Toggle Button -->
+        <button id="themeToggle" class="jewel-button emerald-jewel p-3 rounded-full">
+            <svg id="themeIcon" class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+        </button>
+        
+        <!-- Music Toggle Button -->
+        <button id="musicToggle" class="jewel-button sapphire-jewel p-3 rounded-full">
+            <svg id="musicIcon" class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Enhanced Navigation with Mobile Menu -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="text-lg sm:text-xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
+                Ultrasonic Radar System
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="nav-link text-slate-300 hover:text-emerald-400 transition-colors">Home</a>
+                <a href="#science" class="nav-link text-slate-300 hover:text-emerald-400 transition-colors">Science</a>
+                <a href="#hardware" class="nav-link text-slate-300 hover:text-blue-400 transition-colors">Hardware</a>
+                <a href="#applications" class="nav-link text-slate-300 hover:text-emerald-400 transition-colors">Applications</a>
+                <a href="#roadmap" class="nav-link text-slate-300 hover:text-blue-400 transition-colors">Roadmap</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-slate-800/50 border border-slate-700">
+                <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-slate-900/95 backdrop-blur-md border-t border-white/10">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block nav-link text-slate-300 hover:text-emerald-400 transition-colors py-2">Home</a>
+                <a href="#science" class="block nav-link text-slate-300 hover:text-emerald-400 transition-colors py-2">Science</a>
+                <a href="#hardware" class="block nav-link text-slate-300 hover:text-blue-400 transition-colors py-2">Hardware</a>
+                <a href="#applications" class="block nav-link text-slate-300 hover:text-emerald-400 transition-colors py-2">Applications</a>
+                <a href="#roadmap" class="block nav-link text-slate-300 hover:text-blue-400 transition-colors py-2">Roadmap</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Hero Section -->
+    <section id="home" class="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-20">
+        <!-- 3D Ultrasonic Sensor Icon with Enhanced Animation -->
+        <div class="mb-8 sm:mb-12 relative animate-float">
+            <div class="ultrasonic-sensor">
+                <div class="sensor-body"></div>
+                <div class="sensor-waves"></div>
+                <div class="sensor-glow"></div>
+            </div>
+        </div>
+
+        <!-- Animated Title -->
+        <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold text-center mb-4 bg-gradient-to-r from-emerald-400 via-blue-400 to-emerald-400 bg-clip-text text-transparent animate-title-glow">
+            Ultrasonic Radar System
+        </h1>
+        
+        <!-- Subtitle with Typewriter Effect -->
+        <div class="text-center mb-6 sm:mb-8 max-w-2xl">
+            <p id="typewriter" class="text-lg sm:text-xl md:text-2xl text-slate-300 leading-relaxed min-h-[2em]">
+                <!-- Text will be typed here -->
+            </p>
+        </div>
+        
+        <!-- Project Info with Animation -->
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 sm:mb-16">
+            <div class="px-3 sm:px-4 py-2 bg-slate-800/50 rounded-full border border-slate-700 animate-fade-in-up" style="animation-delay: 0.5s;">
+                <span class="text-xs sm:text-sm text-slate-300">Made by Team Spark</span>
+            </div>
+            <div class="px-3 sm:px-4 py-2 bg-blue-500/20 rounded-full border border-blue-500/30 animate-fade-in-up" style="animation-delay: 0.7s;">
+                <span class="text-xs sm:text-sm text-blue-300">8th Grade</span>
+            </div>
+        </div>
+
+        <!-- Enhanced Interactive Jewel Buttons -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full max-w-4xl">
+            <!-- The Science Button -->
+            <a href="#science" class="jewel-button emerald-jewel group cursor-pointer animate-fade-in-up" style="animation-delay: 0.9s;">
+                <div class="jewel-content">
+                    <div class="jewel-icon">
+                        <svg class="w-6 sm:w-8 h-6 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold mb-2">The Science</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">How ultrasonic sensors work</p>
+                </div>
+            </a>
+
+            <!-- Hardware Button -->
+            <a href="#hardware" class="jewel-button sapphire-jewel group cursor-pointer animate-fade-in-up" style="animation-delay: 1.1s;">
+                <div class="jewel-content">
+                    <div class="jewel-icon">
+                        <svg class="w-6 sm:w-8 h-6 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold mb-2">Hardware</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Components and building guide</p>
+                </div>
+            </a>
+
+            <!-- Applications Button -->
+            <a href="#applications" class="jewel-button emerald-jewel group cursor-pointer animate-fade-in-up" style="animation-delay: 1.3s;">
+                <div class="jewel-content">
+                    <div class="jewel-icon">
+                        <svg class="w-6 sm:w-8 h-6 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold mb-2">Applications</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Real-world use cases</p>
+                </div>
+            </a>
+
+            <!-- Roadmap Button -->
+            <a href="#roadmap" class="jewel-button sapphire-jewel group cursor-pointer animate-fade-in-up" style="animation-delay: 1.5s;">
+                <div class="jewel-content">
+                    <div class="jewel-icon">
+                        <svg class="w-6 sm:w-8 h-6 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold mb-2">Roadmap</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Next steps & improvements</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- The Science Section -->
+    <section id="science" class="relative py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-emerald-400 to-emerald-300 bg-clip-text text-transparent">
+                How Ultrasonic Sensors Work
+            </h2>
+            
+            <!-- Process Flow -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400">Emit Pulse</h3>
+                    <p class="text-slate-300">Sensor sends out high-frequency sound waves</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-400">Echo Returns</h3>
+                    <p class="text-slate-300">Sound waves bounce back from objects</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-emerald-400">Compute Distance</h3>
+                    <p class="text-slate-300">Arduino calculates distance using time</p>
+                </div>
+            </div>
+
+            <!-- Explanation -->
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <p class="text-lg text-slate-300 mb-8">
+                    The ultrasonic sensor works like an echo - it sends out high-frequency sound waves that humans can't hear, waits for them to bounce back from an object, then calculates the distance based on how long the round trip took.
+                </p>
+            </div>
+
+            <!-- Distance Formula -->
+            <div class="max-w-2xl mx-auto">
+                <div class="jewel-button emerald-jewel p-8">
+                    <div class="jewel-content">
+                        <h3 class="text-2xl font-bold mb-4 text-emerald-400">The Distance Formula</h3>
+                        <div class="text-xl mb-4 font-mono bg-slate-800/50 p-4 rounded-lg">
+                            Distance = (Time × Speed of Sound) ÷ 2
+                        </div>
+                        <p class="text-slate-300">
+                            We divide by 2 because the sound travels to the object and back - that's a round trip!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Section -->
+    <section id="hardware" class="relative py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
+                Hardware Components
+            </h2>
+
+            <!-- Components Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="jewel-button sapphire-jewel">
+                    <div class="jewel-content">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Arduino Uno</h3>
+                        <p class="text-sm text-slate-300">The brain of our system - controls all components and runs our code</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button emerald-jewel">
+                    <div class="jewel-content">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Ultrasonic Sensor</h3>
+                        <p class="text-sm text-slate-300">HC-SR04 sends and receives sound waves to measure distance accurately</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button sapphire-jewel">
+                    <div class="jewel-content">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-red-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">LED Light</h3>
+                        <p class="text-sm text-slate-300">Provides a visual alert by lighting up when an object is detected nearby</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button emerald-jewel">
+                    <div class="jewel-content">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Buzzer</h3>
+                        <p class="text-sm text-slate-300">Creates an audio alert with beeping sounds to warn of close objects</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button sapphire-jewel">
+                    <div class="jewel-content">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Jumper Wires</h3>
+                        <p class="text-sm text-slate-300">Connect all the components together to complete the electronic circuit</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Process -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-12 text-blue-400">How the Complete System Works</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white text-sm font-bold">1</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-2 text-emerald-400">Sensor Detects</h4>
+                            <p class="text-slate-300">Ultrasonic sensor continuously scans for objects</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white text-sm font-bold">2</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-2 text-blue-400">Arduino Calculates</h4>
+                            <p class="text-slate-300">Measures time and computes exact distance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white text-sm font-bold">3</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-2 text-emerald-400">System Responds</h4>
+                            <p class="text-slate-300">Triggers LED and buzzer when object is too close</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 p-6 bg-slate-800/30 rounded-lg border border-slate-700">
+                    <p class="text-slate-300 text-center">
+                        <strong>Smart Alert System:</strong> If the distance is less than our set threshold, the LED lights up and the buzzer sounds. If the object is far away, both remain off and silent.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="relative py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-emerald-400 to-emerald-300 bg-clip-text text-transparent">
+                Real-World Applications
+            </h2>
+
+            <div class="max-w-4xl mx-auto mb-16">
+                <p class="text-lg text-slate-300 text-center">
+                    Ultrasonic radar systems are incredibly versatile and appear in devices we use every day. From helping drivers park safely to guiding robots around obstacles, this simple technology makes our lives easier and safer.
+                </p>
+            </div>
+
+            <!-- Applications Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="jewel-button emerald-jewel">
+                    <div class="jewel-content text-left">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-emerald-400">Parking Systems</h3>
+                        </div>
+                        <p class="text-slate-300">Help drivers avoid collisions when backing up</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button sapphire-jewel">
+                    <div class="jewel-content text-left">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-blue-400">Robot Navigation</h3>
+                        </div>
+                        <p class="text-slate-300">Allow robots to detect and avoid obstacles</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button emerald-jewel">
+                    <div class="jewel-content text-left">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4.343 4.343l1.414 1.414m9.899 9.899l1.414 1.414m-3.536-5.657l1.414-1.414M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-emerald-400">Security Alarms</h3>
+                        </div>
+                        <p class="text-slate-300">Detect intruders entering protected areas</p>
+                    </div>
+                </div>
+
+                <div class="jewel-button sapphire-jewel">
+                    <div class="jewel-content text-left">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-blue-400">Smart Bins</h3>
+                        </div>
+                        <p class="text-slate-300">Measure fill levels and signal when full</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why This Project is Great -->
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-12 text-emerald-400">Why This Project is Great</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-800/30 rounded-lg border border-emerald-500/20">
+                        <h4 class="text-lg font-semibold mb-3 text-emerald-400">Easy to Build</h4>
+                        <p class="text-sm text-slate-300">Perfect for beginners - uses simple components and straightforward wiring with clear instructions</p>
+                    </div>
+                    
+                    <div class="p-6 bg-slate-800/30 rounded-lg border border-blue-500/20">
+                        <h4 class="text-lg font-semibold mb-3 text-blue-400">Low Cost</h4>
+                        <p class="text-sm text-slate-300">All components are inexpensive and widely available online or at electronics stores</p>
+                    </div>
+                    
+                    <div class="p-6 bg-slate-800/30 rounded-lg border border-emerald-500/20">
+                        <h4 class="text-lg font-semibold mb-3 text-emerald-400">Accurate Measurements</h4>
+                        <p class="text-sm text-slate-300">Ultrasonic sensors can detect objects with precision up to a few centimeters</p>
+                    </div>
+                    
+                    <div class="p-6 bg-slate-800/30 rounded-lg border border-blue-500/20">
+                        <h4 class="text-lg font-semibold mb-3 text-blue-400">Real-Life Applications</h4>
+                        <p class="text-sm text-slate-300">The skills you learn apply directly to professional electronics and robotics projects</p>
+                    </div>
+                    
+                    <div class="p-6 bg-slate-800/30 rounded-lg border border-emerald-500/20 md:col-span-2 lg:col-span-1">
+                        <h4 class="text-lg font-semibold mb-3 text-emerald-400">Perfect Learning Tool</h4>
+                        <p class="text-sm text-slate-300">Teaches programming, circuits, sensors, and problem-solving all in one project</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="relative py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent">
+                Next Steps and Future Improvements
+            </h2>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- What We Accomplished -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-blue-400">What We Accomplished</h3>
+                    <div class="jewel-button sapphire-jewel p-6">
+                        <div class="jewel-content text-left">
+                            <p class="text-slate-300 leading-relaxed">
+                                We successfully built a working ultrasonic radar system that detects objects and provides both visual and audio alerts. This project taught us how sensors communicate with microcontrollers, how to write Arduino code, and how to build practical electronic systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Take It Further -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-emerald-400">Take It Further</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-emerald-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-slate-300">Add an LCD screen to display the exact distance in centimeters</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-slate-300">Connect via Bluetooth to send alerts to your smartphone</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-emerald-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-slate-300">Mount on a servo motor to create a rotating 180-degree scanner</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-slate-300">Improve accuracy with advanced filtering algorithms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Building Steps -->
+            <div class="mt-20">
+                <h3 class="text-3xl font-bold text-center mb-12 text-blue-400">Building the System: Step-by-Step</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-sm font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-emerald-400">Connect the Sensor</h4>
+                                <p class="text-sm text-slate-300">Wire the ultrasonic sensor to the Arduino's digital pins</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-sm font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-blue-400">Add LED and Buzzer</h4>
+                                <p class="text-sm text-slate-300">Connect the LED and buzzer to separate digital output pins</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-sm font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-emerald-400">Write the Code</h4>
+                                <p class="text-sm text-slate-300">Program Arduino to read sensor data and control outputs</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-sm font-bold">4</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-blue-400">Upload and Test</h4>
+                                <p class="text-sm text-slate-300">Transfer code to Arduino and test by placing objects in front</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-sm font-bold">5</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1 text-emerald-400">Observe Results</h4>
+                                <p class="text-sm text-slate-300">Watch LED and buzzer respond as objects move closer or farther</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Safety Tips -->
+                    <div class="jewel-button sapphire-jewel p-6">
+                        <div class="jewel-content text-left">
+                            <h4 class="text-xl font-semibold mb-4 text-blue-400">Safety Tips</h4>
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400">•</span>
+                                    <span>Always disconnect power before wiring</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400">•</span>
+                                    <span>Double-check connections before powering on</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400">•</span>
+                                    <span>Use appropriate resistors with LEDs</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400">•</span>
+                                    <span>Keep your workspace organized and clean</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thank You Section -->
+            <div class="mt-20 text-center">
+                <div class="jewel-button emerald-jewel p-8 max-w-2xl mx-auto">
+                    <div class="jewel-content">
+                        <h3 class="text-3xl font-bold mb-4 text-emerald-400">Thank You!</h3>
+                        <p class="text-lg text-slate-300 mb-4">
+                            Questions? Ideas? Let's discuss how we can make this project even better together.
+                        </p>
+                        <p class="text-slate-300">
+                            Keep experimenting, keep learning, and keep building amazing things!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Interactive Scripts -->
+    <script>
+        // Typewriter effect for hero subtitle
+        const typewriterText = "A hands-on electronics project for beginners exploring distance detection and smart alerts";
+        const typewriterElement = document.getElementById('typewriter');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < typewriterText.length) {
+                typewriterElement.innerHTML += typewriterText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // Start typewriter effect after page load
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        let isDarkMode = true; // Start in dark mode
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            isDarkMode = savedTheme === 'dark';
+        }
+
+        // Apply initial theme
+        updateTheme();
+
+        function updateTheme() {
+            if (isDarkMode) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                // Dark mode icon (sun)
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                `;
+                themeIcon.parentElement.classList.remove('sapphire-jewel');
+                themeIcon.parentElement.classList.add('emerald-jewel');
+                themeIcon.className = 'w-6 h-6 text-emerald-400';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                // Light mode icon (moon)
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                `;
+                themeIcon.parentElement.classList.remove('emerald-jewel');
+                themeIcon.parentElement.classList.add('sapphire-jewel');
+                themeIcon.className = 'w-6 h-6 text-blue-400';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            updateTheme();
+            
+            // Add visual feedback
+            themeToggle.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1)';
+            }, 150);
+        });
+        // Background music control
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        // Create audio context for synthetic background music
+        let audioContext;
+        let oscillator;
+        let gainNode;
+
+        function createSyntheticMusic() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Create multiple oscillators for a richer, sharper sound
+            const osc1 = audioContext.createOscillator();
+            const osc2 = audioContext.createOscillator();
+            const osc3 = audioContext.createOscillator();
+            
+            // Create gain nodes for mixing
+            const gain1 = audioContext.createGain();
+            const gain2 = audioContext.createGain();
+            const gain3 = audioContext.createGain();
+            const masterGain = audioContext.createGain();
+            
+            // Create a filter for sharper sound
+            const filter = audioContext.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.setValueAtTime(200, audioContext.currentTime);
+            filter.Q.setValueAtTime(5, audioContext.currentTime);
+            
+            // Set up sharp, digital waveforms
+            osc1.type = 'square';  // Sharp, digital sound
+            osc2.type = 'sawtooth'; // Bright, cutting sound
+            osc3.type = 'triangle'; // Harmonic content
+            
+            // Set frequencies for a tech-like chord (minor 7th)
+            osc1.frequency.setValueAtTime(220, audioContext.currentTime); // A3
+            osc2.frequency.setValueAtTime(264, audioContext.currentTime); // C4
+            osc3.frequency.setValueAtTime(330, audioContext.currentTime); // E4
+            
+            // Set gain levels
+            gain1.gain.setValueAtTime(0.15, audioContext.currentTime);
+            gain2.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gain3.gain.setValueAtTime(0.08, audioContext.currentTime);
+            masterGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            
+            // Connect the audio graph
+            osc1.connect(gain1);
+            osc2.connect(gain2);
+            osc3.connect(gain3);
+            
+            gain1.connect(filter);
+            gain2.connect(filter);
+            gain3.connect(filter);
+            
+            filter.connect(masterGain);
+            masterGain.connect(audioContext.destination);
+            
+            // Create sharp rhythmic pulsing
+            const lfo = audioContext.createOscillator();
+            const lfoGain = audioContext.createGain();
+            
+            lfo.frequency.setValueAtTime(2, audioContext.currentTime); // Faster pulse
+            lfo.type = 'square'; // Sharp on/off pulsing
+            lfoGain.gain.setValueAtTime(0.1, audioContext.currentTime);
+            
+            lfo.connect(lfoGain);
+            lfoGain.connect(masterGain.gain);
+            
+            // Add frequency modulation for digital texture
+            const fmOsc = audioContext.createOscillator();
+            const fmGain = audioContext.createGain();
+            
+            fmOsc.frequency.setValueAtTime(5, audioContext.currentTime);
+            fmOsc.type = 'sine';
+            fmGain.gain.setValueAtTime(10, audioContext.currentTime);
+            
+            fmOsc.connect(fmGain);
+            fmGain.connect(osc1.frequency);
+            fmGain.connect(osc2.frequency);
+            
+            // Create sharp attack envelope
+            const now = audioContext.currentTime;
+            masterGain.gain.setValueAtTime(0, now);
+            masterGain.gain.linearRampToValueAtTime(0.3, now + 0.1);
+            
+            return { 
+                oscillators: [osc1, osc2, osc3], 
+                lfo, 
+                fmOsc,
+                masterGain,
+                filter 
+            };
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (!isPlaying) {
+                try {
+                    const { oscillators, lfo, fmOsc, masterGain, filter } = createSyntheticMusic();
+                    
+                    // Start all oscillators
+                    oscillators.forEach(osc => osc.start());
+                    lfo.start();
+                    fmOsc.start();
+                    
+                    // Store references for cleanup
+                    window.currentMusic = { oscillators, lfo, fmOsc, masterGain, filter };
+                    
+                    isPlaying = true;
+                    
+                    // Update icon to mute
+                    musicIcon.innerHTML = `
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    `;
+                    
+                    // Add visual feedback
+                    musicToggle.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.5)';
+                    
+                } catch (error) {
+                    console.log('Audio not supported');
+                }
+            } else {
+                if (audioContext) {
+                    // Stop all oscillators
+                    if (window.currentMusic) {
+                        window.currentMusic.oscillators.forEach(osc => {
+                            try { osc.stop(); } catch(e) {}
+                        });
+                        try { window.currentMusic.lfo.stop(); } catch(e) {}
+                        try { window.currentMusic.fmOsc.stop(); } catch(e) {}
+                    }
+                    
+                    audioContext.close();
+                    audioContext = null;
+                    window.currentMusic = null;
+                }
+                isPlaying = false;
+                
+                // Update icon to play
+                musicIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                `;
+                
+                // Remove visual feedback
+                musicToggle.style.boxShadow = '';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for scroll animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Update active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-emerald-400', 'text-blue-400');
+                link.classList.add('text-slate-300');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-slate-300');
+                    if (current === 'science' || current === 'applications') {
+                        link.classList.add('text-emerald-400');
+                    } else {
+                        link.classList.add('text-blue-400');
+                    }
+                }
+            });
+        });
+
+        // Parallax effect for background elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.particle');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Interactive hover effects for jewel buttons
+        document.querySelectorAll('.jewel-button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add click ripple effect
+        document.querySelectorAll('.jewel-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>""
